@@ -1,4 +1,4 @@
-﻿# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1
 
 # ---- build stage --------------------------------------------------------------
 FROM golang:1.26.12-alpine AS build
@@ -13,7 +13,7 @@ RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags "-s -w -X main.version=
  && CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/relay ./cmd/relay
 
 # ---- runtime stage ------------------------------------------------------------
-FROM alpine:3.22
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates wget \
  && addgroup -S app && adduser -S -G app -H -s /sbin/nologin app
 WORKDIR /app
