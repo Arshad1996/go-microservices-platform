@@ -13,7 +13,7 @@ jobs:
     name: Format, vet, unit tests, build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-go@v5
         with:
@@ -83,7 +83,7 @@ jobs:
       TEST_RABBITMQ_URL: amqp://platform:platform-ci-only@localhost:5672/
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-go@v5
         with:
