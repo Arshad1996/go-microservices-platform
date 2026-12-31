@@ -1,0 +1,13 @@
+.git
+.gitignore
+.github
+.env
+.env.*
+bin
+dist
+tmp
+docs
+*.md
+!README.md
+coverage.*
+*.log
